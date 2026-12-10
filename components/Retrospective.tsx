@@ -5,10 +5,10 @@ const WhoIHelp: React.FC = () => {
   const { title, items } = cvData.whoIHelp;
   return (
     <div id="who-i-help">
-      <h2 className="display text-3xl sm:text-4xl">{title}</h2>
-      <ul className="mt-6 border-t-2 border-on-field">
+      <h2 className="heading">{title}</h2>
+      <ul className="mt-6 border-t border-rule/25">
         {items.map((item) => (
-          <li key={item} className="border-b border-on-field/30 py-3 text-lg font-semibold">{item}</li>
+          <li key={item} className="border-b border-rule/15 py-3.5 text-lg">{item}</li>
         ))}
       </ul>
     </div>

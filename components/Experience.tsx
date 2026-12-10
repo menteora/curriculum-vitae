@@ -14,7 +14,7 @@ const Experience: React.FC = () => (
       <div className="mt-10 grid gap-12 lg:grid-cols-2 lg:gap-16">
         {cvData.experience.map((exp) => (
           <article key={exp.company}>
-            <h3 className="border-b-2 border-ink pb-3 text-2xl font-bold tracking-tight">{exp.company}</h3>
+            <h3 className="border-b border-rule/25 pb-3 text-xl font-semibold tracking-tight">{exp.company}</h3>
             <ul>
               {exp.roles.map((role) => {
                 const { name, span } = splitRole(role);

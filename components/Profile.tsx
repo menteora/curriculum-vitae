@@ -27,10 +27,10 @@ const Profile: React.FC = () => {
             </p>
           </div>
 
-          <h1 id="profile-name" className="display mt-6 text-[3rem] sm:text-7xl lg:text-[5.5rem]">
+          <h1 id="profile-name" className="display mt-6 text-[2.75rem] sm:text-6xl lg:text-[4.25rem]">
             {name}
           </h1>
-          <p className="lede mt-4 max-w-[34ch] font-medium">{title}</p>
+          <p className="lede mt-4 max-w-[34ch] text-muted">{title}</p>
 
           <div className="no-print mt-8 grid max-w-md grid-cols-2 gap-3">
             {email && (
@@ -67,7 +67,7 @@ const Profile: React.FC = () => {
           </ul>
         </div>
 
-        <ul className="border-t-2 border-ink lg:col-span-5" aria-label="Ruoli ed esperienza">
+        <ul className="border-t border-rule/25 lg:col-span-5" aria-label="Ruoli ed esperienza">
           {cvData.trades.map((t) => (
             <li key={t.key} className="flex items-baseline gap-3 border-b border-rule/20 py-3.5">
               <span className="font-semibold">{t.name}</span>

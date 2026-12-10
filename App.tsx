@@ -41,7 +41,7 @@ const MainContent = () => (
         <HowPrinciples />
         <Certifications />
         <Testimonials />
-        <section aria-label="Per chi e dove" className="bg-cobalt text-on-field">
+        <section aria-label="Per chi e dove" className="border-t border-rule/10">
           <div className="wrap section grid gap-12 md:grid-cols-2">
             <WhoIHelp />
             <WhereIApplyIt />

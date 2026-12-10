@@ -13,7 +13,7 @@ const HowPrinciples: React.FC = () => {
         </div>
         <div className="lg:col-span-7">
           <p className="lede font-semibold">{definitionOfValue.subtitle}</p>
-          <ul className="mt-6 border-t-2 border-ink">
+          <ul className="mt-6 border-t border-rule/25">
             {definitionOfValue.items.map((item) => (
               <li key={item} className="border-b border-rule/20 py-4 text-lg sm:text-xl">
                 {item}

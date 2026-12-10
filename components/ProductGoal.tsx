@@ -5,14 +5,14 @@ import cvData from '../cv-data';
 const WhyMission: React.FC = () => {
   const { title, statements } = cvData.whyMission;
   return (
-    <section id="why-mission" aria-labelledby="why-mission-title" className="relative overflow-hidden bg-vermilion text-on-field">
+    <section id="why-mission" aria-labelledby="why-mission-title" className="border-t border-rule/10 bg-sheet">
       <div className="wrap section relative grid gap-8 lg:grid-cols-12">
-        <h2 id="why-mission-title" className="sr-only text-lg font-semibold lg:not-sr-only lg:col-span-3 lg:pt-3">
+        <h2 id="why-mission-title" className="heading lg:col-span-4">
           {title}
         </h2>
-        <div className="space-y-6 lg:col-span-9">
+        <div className="space-y-6 lg:col-span-8">
           {statements.map((s) => (
-            <p key={s} className="display text-[2rem] leading-[1.08] sm:text-5xl lg:text-[3.75rem]">
+            <p key={s} className="max-w-[30ch] text-2xl font-medium leading-snug tracking-[-0.01em] sm:text-3xl lg:text-[2.25rem]">
               {s}
             </p>
           ))}

@@ -15,8 +15,8 @@ const Quote: React.FC<{ msg: (typeof cvData.testimonials)[number] }> = ({ msg })
   const long = msg.text.length > LIMIT;
   const id = `ref-${msg.name.replace(/\W+/g, '-').toLowerCase()}`;
   return (
-    <figure className="flex flex-col border-t-2 border-ink pt-5">
-      <span className="display block h-8 text-6xl leading-none text-vermilion" aria-hidden="true">“</span>
+    <figure className="flex flex-col border-t border-rule/25 pt-5">
+      <span className="display block h-8 text-6xl leading-none text-accent" aria-hidden="true">“</span>
       <blockquote id={id} className="whitespace-pre-line text-lg leading-relaxed">
         {open || !long ? msg.text : excerpt(msg.text)}
       </blockquote>

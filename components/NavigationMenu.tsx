@@ -13,7 +13,7 @@ const NavigationMenu: React.FC = () => (
               e.preventDefault();
               document.getElementById(item.targetId)?.scrollIntoView();
             }}
-            className="inline-flex min-h-[2.75rem] items-center rounded-full px-4 text-sm font-semibold ring-1 ring-inset ring-rule/25 transition-colors hover:bg-ink hover:text-paper"
+            className="inline-flex min-h-[2.75rem] items-center rounded-lg px-4 text-sm font-medium ring-1 ring-inset ring-rule/20 transition-colors hover:bg-sheet"
           >
             {item.title}
           </a>

@@ -27,28 +27,25 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Palette: three trades, three inks. Values are RGB channels for Tailwind alpha support. */
+/* Palette: sobrio editoriale. Neutri e un solo accento blu inchiostro. RGB channels for Tailwind alpha. */
 :root {
-  --paper: 243 244 242;
-  --sheet: 255 255 255;
-  --ink: 20 20 22;
-  --muted: 82 82 88;
-  --rule: 20 20 22;
-  --cobalt: 35 70 200;     /* sistemi informativi */
-  --ochre: 242 183 5;      /* metodo */
-  --vermilion: 207 52 30;  /* persone */
-  --on-field: 255 255 255;
+  --paper: 255 255 255;
+  --sheet: 246 247 249;
+  --ink: 22 24 29;
+  --muted: 88 93 107;
+  --rule: 22 24 29;
+  --accent: 30 58 138;
+  --on-accent: 255 255 255;
   color-scheme: light;
 }
 .dark {
-  --paper: 17 18 20;
-  --sheet: 26 27 30;
-  --ink: 240 239 233;
-  --muted: 172 172 178;
-  --rule: 240 239 233;
-  --cobalt: 74 105 232;
-  --ochre: 242 183 5;
-  --vermilion: 200 56 36;
+  --paper: 15 17 21;
+  --sheet: 23 26 32;
+  --ink: 232 233 236;
+  --muted: 160 165 178;
+  --rule: 232 233 236;
+  --accent: 147 170 238;
+  --on-accent: 15 17 21;
   color-scheme: dark;
 }
 
@@ -68,11 +65,11 @@
     font-kerning: normal;
   }
   ::selection {
-    background: rgb(var(--ochre));
-    color: rgb(20 20 22);
+    background: rgb(var(--accent) / 0.18);
+    color: inherit;
   }
   :focus-visible {
-    outline: 3px solid rgb(var(--cobalt));
+    outline: 2px solid rgb(var(--accent));
     outline-offset: 3px;
     border-radius: 2px;
   }
@@ -89,30 +86,29 @@
     @apply py-14 sm:py-20 lg:py-24;
   }
   .display {
-    font-weight: 800;
+    font-weight: 620;
     letter-spacing: -0.02em;
-    word-spacing: 0.05em;
-    line-height: 1;
+    line-height: 1.05;
   }
   .heading {
-    @apply display text-[2.25rem] sm:text-5xl lg:text-6xl;
+    @apply display text-[1.875rem] sm:text-4xl lg:text-[2.625rem];
   }
   .lede {
     @apply text-lg sm:text-xl leading-snug;
   }
   .num { font-variant-numeric: tabular-nums; }
   .btn {
-    @apply inline-flex min-h-[3rem] items-center justify-center gap-2 rounded-full px-5 text-base font-semibold
+    @apply inline-flex min-h-[3rem] items-center justify-center gap-2 rounded-lg px-5 text-base font-semibold
       transition-[background-color,color,box-shadow,transform] duration-200 ease-out active:scale-[0.98];
   }
   .btn-solid {
-    @apply btn bg-ink text-paper hover:bg-cobalt hover:text-white;
+    @apply btn bg-accent text-on-accent hover:bg-ink hover:text-paper;
   }
   .btn-line {
-    @apply btn text-ink ring-2 ring-inset ring-ink hover:bg-ink hover:text-paper;
+    @apply btn text-accent ring-1 ring-inset ring-accent hover:bg-accent hover:text-on-accent;
   }
   .link {
-    @apply inline-flex min-h-[2.75rem] items-center gap-2 font-medium underline decoration-ink/30 hover:decoration-ink;
+    @apply inline-flex min-h-[2.75rem] items-center gap-2 font-medium text-accent underline decoration-accent/30 hover:decoration-accent;
   }
 }
 

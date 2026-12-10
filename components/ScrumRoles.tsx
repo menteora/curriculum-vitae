@@ -10,9 +10,9 @@ const WhatValue: React.FC = () => {
           <h2 id="what-value-title" className="heading">{title}</h2>
           <p className="lede mt-5 text-muted">{intro}</p>
         </div>
-        <ul className="border-t-2 border-ink lg:col-span-7">
+        <ul className="border-t border-rule/25 lg:col-span-7">
           {areas.map((area) => (
-            <li key={area.name} className="border-b border-rule/20 py-4 text-lg font-semibold sm:text-xl">
+            <li key={area.name} className="border-b border-rule/20 py-4 text-lg">
               {area.name}
             </li>
           ))}

@@ -10,10 +10,8 @@ export default {
         ink: 'rgb(var(--ink) / <alpha-value>)',
         muted: 'rgb(var(--muted) / <alpha-value>)',
         rule: 'rgb(var(--rule) / <alpha-value>)',
-        cobalt: 'rgb(var(--cobalt) / <alpha-value>)',
-        ochre: 'rgb(var(--ochre) / <alpha-value>)',
-        vermilion: 'rgb(var(--vermilion) / <alpha-value>)',
-        'on-field': 'rgb(var(--on-field) / <alpha-value>)',
+        accent: 'rgb(var(--accent) / <alpha-value>)',
+        'on-accent': 'rgb(var(--on-accent) / <alpha-value>)',
       },
       fontFamily: {
         sans: ['Archivo', 'ui-sans-serif', 'system-ui', 'sans-serif'],

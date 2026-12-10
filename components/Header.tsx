@@ -39,7 +39,7 @@ const Header: React.FC = () => {
                     e.preventDefault();
                     document.getElementById(item.targetId)?.scrollIntoView();
                   }}
-                  className="rounded-full px-3 py-2 text-sm font-medium text-muted transition-colors hover:bg-ink hover:text-paper"
+                  className="rounded-md px-3 py-2 text-sm font-medium text-muted transition-colors hover:text-ink"
                 >
                   {item.title}
                 </a>
@@ -49,7 +49,7 @@ const Header: React.FC = () => {
         </nav>
         <button
           onClick={toggleTheme}
-          className="ml-auto grid h-11 w-11 place-items-center rounded-full text-ink transition-colors hover:bg-ink hover:text-paper lg:ml-2"
+          className="ml-auto grid h-11 w-11 place-items-center rounded-lg text-ink transition-colors hover:bg-sheet lg:ml-2"
           aria-label={theme === Theme.LIGHT ? 'Passa al tema scuro' : 'Passa al tema chiaro'}
         >
           {theme === Theme.LIGHT ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}

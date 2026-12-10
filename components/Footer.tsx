@@ -10,19 +10,19 @@ const Footer: React.FC = () => {
     <footer>
       <section id="contact" aria-labelledby="contact-title" className="bg-ink text-paper">
         <div className="wrap section">
-          <h2 id="contact-title" className="display text-[2.75rem] sm:text-6xl lg:text-7xl">Parliamone.</h2>
+          <h2 id="contact-title" className="display text-[2.25rem] sm:text-5xl">Parliamone.</h2>
           {email && (
-            <a href={email.url} className="mt-6 inline-block break-all text-xl font-semibold underline decoration-paper/40 underline-offset-[0.2em] hover:decoration-paper sm:text-3xl">
+            <a href={email.url} className="mt-6 inline-block break-all text-lg font-medium underline decoration-paper/40 underline-offset-[0.2em] hover:decoration-paper sm:text-2xl">
               {email.value}
             </a>
           )}
           <div className="no-print mt-8 grid max-w-md grid-cols-2 gap-3">
             {email && (
-              <a href={email.url} className="btn bg-paper text-ink hover:bg-ochre hover:text-[#141416]">
+              <a href={email.url} className="btn bg-paper text-ink hover:bg-sheet">
                 <Mail className="h-5 w-5" aria-hidden="true" /> Scrivimi
               </a>
             )}
-            <a href="#/pdf" className="btn bg-paper text-ink hover:bg-ochre hover:text-[#141416]">
+            <a href="#/pdf" className="btn bg-paper text-ink hover:bg-sheet">
               <Download className="h-5 w-5" aria-hidden="true" /> CV in PDF
             </a>
           </div>
