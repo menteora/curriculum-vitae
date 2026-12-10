@@ -5,7 +5,7 @@ const HowPrinciples: React.FC = () => {
   const { definitionOfValue } = cvData.howPrinciples;
   return (
     <section id="how-principles" aria-labelledby="how-principles-title" className="section bg-sheet">
-      <div className="wrap grid gap-8 lg:grid-cols-12">
+      <div className="wrap grid gap-8 lg:grid-cols-12 lg:gap-x-12">
         <div className="lg:col-span-5">
           <h2 id="how-principles-title" className="heading">
             {definitionOfValue.title.charAt(0).toUpperCase() + definitionOfValue.title.slice(1)}

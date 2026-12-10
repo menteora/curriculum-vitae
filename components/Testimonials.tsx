@@ -45,9 +45,9 @@ const Quote: React.FC<{ msg: (typeof cvData.testimonials)[number] }> = ({ msg })
 
 const Testimonials: React.FC = () => (
   <section id="testimonials" aria-labelledby="testimonials-title" className="section bg-sheet">
-    <div className="wrap">
-      <h2 id="testimonials-title" className="heading">Dicono di me</h2>
-      <div className="mt-10 grid gap-x-12 gap-y-12 md:grid-cols-2">
+    <div className="wrap grid gap-8 lg:grid-cols-12 lg:gap-x-12">
+      <h2 id="testimonials-title" className="heading lg:col-span-5">Dicono di me</h2>
+      <div className="grid gap-x-12 gap-y-12 md:grid-cols-2 lg:col-span-7 lg:grid-cols-1">
         {cvData.testimonials.map((msg) => (
           <Quote key={msg.name} msg={msg} />
         ))}

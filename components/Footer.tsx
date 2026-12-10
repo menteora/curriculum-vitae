@@ -27,7 +27,7 @@ const Footer: React.FC = () => {
             </a>
           </div>
           {linkedin && (
-            <a href={linkedin.url} target="_blank" rel="noopener noreferrer" className="no-print link mt-3 decoration-paper/40 hover:decoration-paper">
+            <a href={linkedin.url} target="_blank" rel="noopener noreferrer" className="no-print link mt-3 text-paper decoration-paper/40 hover:decoration-paper">
               <Linkedin className="h-4 w-4" aria-hidden="true" /> LinkedIn
             </a>
           )}

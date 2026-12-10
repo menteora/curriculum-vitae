@@ -42,7 +42,7 @@ const MainContent = () => (
         <Certifications />
         <Testimonials />
         <section aria-label="Per chi e dove" className="border-t border-rule/10">
-          <div className="wrap section grid gap-12 md:grid-cols-2">
+          <div className="wrap section grid gap-12 md:grid-cols-2 lg:grid-cols-1 lg:gap-16">
             <WhoIHelp />
             <WhereIApplyIt />
           </div>

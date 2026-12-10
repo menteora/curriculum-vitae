@@ -11,7 +11,7 @@ const HowMethod: React.FC = () => {
   return (
     <section id="how-method" aria-labelledby="how-method-title" className="bg-sheet">
       <div className="wrap section">
-        <div className="grid gap-6 lg:grid-cols-12">
+        <div className="grid gap-6 lg:grid-cols-12 lg:gap-x-12">
           <h2 id="how-method-title" className="heading lg:col-span-5">{title}</h2>
           <p className="lede max-w-measure text-muted lg:col-span-7">{intro}</p>
         </div>

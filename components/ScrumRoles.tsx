@@ -5,7 +5,7 @@ const WhatValue: React.FC = () => {
   const { title, intro, areas } = cvData.whatValue;
   return (
     <section id="what-value" aria-labelledby="what-value-title" className="section">
-      <div className="wrap grid gap-10 lg:grid-cols-12">
+      <div className="wrap grid gap-8 lg:grid-cols-12 lg:gap-x-12">
         <div className="lg:col-span-5">
           <h2 id="what-value-title" className="heading">{title}</h2>
           <p className="lede mt-5 text-muted">{intro}</p>

@@ -4,7 +4,7 @@ import cvData from '../cv-data';
 // Registro: data a sinistra in cifre tabellari, voce a destra.
 const Certifications: React.FC = () => (
   <section id="certifications" aria-labelledby="certifications-title" className="section">
-    <div className="wrap grid gap-8 lg:grid-cols-12">
+    <div className="wrap grid gap-8 lg:grid-cols-12 lg:gap-x-12">
       <h2 id="certifications-title" className="heading lg:col-span-5">Formazione e certificazioni</h2>
       <ol className="border-t border-rule/25 lg:col-span-7">
         {cvData.certifications.map((cert) => (
