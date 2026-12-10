@@ -15,7 +15,7 @@ History: la prima direzione ("manifesto umanista" con tre forme sovrapposte e fa
 
 THESIS: Un CV credibile come una buona pagina editoriale: ordine, misura e un solo accento. Rifiuta decorazione, fasce sature e template a card.
 
-OWN-WORLD: Bianco e grigio chiarissimo alternati, inchiostro quasi nero, un blu scuro come unico accento (pulsanti, link, lettere PDCA, virgolette). Archivo a 620/400, filetti sottili, nessuna ombra.
+OWN-WORLD: Carta calda e grigio caldo alternati, inchiostro quasi nero, un petrolio scuro come unico accento (pulsanti, link, lettere PDCA, virgolette). Titoli in Source Serif 4, missione in corsivo serif, testo in Archivo 400, filetti sottili, nessuna ombra.
 
 STORY: Il recruiter vede foto, nome, ruolo, anni per mestiere e due azioni; scorre esperienza, risultati, metodo, formazione, referenze; scrive o scarica il PDF.
 
