@@ -5,7 +5,6 @@ import cvData from '../cv-data';
 type RGB = [number, number, number];
 const INK: RGB = [20, 20, 22];
 const MUTED: RGB = [90, 90, 96];
-const TRADE: Record<string, RGB> = { it: [35, 70, 200], method: [242, 183, 5], people: [207, 52, 30] };
 
 // Text PDF built from cv-data: selectable, ATS-readable, identical on every device.
 export const handleDownloadPdf = async () => {
@@ -38,13 +37,6 @@ export const handleDownloadPdf = async () => {
       }
       y += opts.gap ?? 0;
     };
-    const shape = (trade: string, x: number, cy: number, s = 3) => {
-      const c = TRADE[trade] ?? INK;
-      pdf.setFillColor(c[0], c[1], c[2]);
-      if (trade === 'it') pdf.rect(x, cy - s / 2, s, s, 'F');
-      else if (trade === 'method') pdf.triangle(x + s / 2, cy - s / 2, x + s, cy + s / 2, x, cy + s / 2, 'F');
-      else pdf.circle(x + s / 2, cy, s / 2, 'F');
-    };
     const heading = (t: string) => {
       ensure(16);
       y += 5;
@@ -54,31 +46,22 @@ export const handleDownloadPdf = async () => {
       y += 2;
       text(t.toUpperCase(), 10.5, { bold: true, gap: 1.5 });
     };
-    const bullet = (t: string, trade?: string) => {
+    const bullet = (t: string) => {
       ensure(6);
-      if (trade) shape(trade, M, y + 2.4, 2.6);
-      else {
-        pdf.setFillColor(INK[0], INK[1], INK[2]);
-        pdf.rect(M + 0.6, y + 1.9, 1.2, 1.2, 'F');
-      }
+      pdf.setFillColor(INK[0], INK[1], INK[2]);
+      pdf.rect(M + 0.6, y + 1.9, 1.2, 1.2, 'F');
       text(t, 10, { x: M + 5.5, gap: 1.2 });
     };
 
     const { profile } = cvData;
-    // Header: the three signs, name, role, contacts.
-    shape('it', M, y + 3, 5);
-    shape('method', M + 6.5, y + 3, 5);
-    shape('people', M + 13, y + 3, 5);
-    y += 9;
+    // Header: name, role, contacts.
     text(profile.name, 26, { bold: true, gap: 1 });
     text(profile.title, 12, { gap: 1 });
     const contacts = profile.contacts.filter((c) => c.type !== 'company').map((c) => c.url.replace(/^mailto:|^https?:\/\/(www\.)?/g, ''));
     text([profile.location, ...contacts].join('  ·  '), 9, { c: MUTED, gap: 3 });
 
     cvData.trades.forEach((t) => {
-      ensure(6);
-      shape(t.key, M, y + 2.4, 3);
-      text(`${t.name} — ${t.years} anni`, 10.5, { bold: true, x: M + 6, gap: 0.6 });
+      text(`${t.name} — ${t.years} anni`, 10.5, { bold: true, gap: 0.6 });
     });
 
     heading('Profilo');
@@ -93,10 +76,10 @@ export const handleDownloadPdf = async () => {
     });
 
     heading(cvData.whatResults.title);
-    cvData.whatResults.items.forEach((i) => bullet(i.text, i.trade));
+    cvData.whatResults.items.forEach((i) => bullet(i.text));
 
     heading(cvData.whatValue.title);
-    cvData.whatValue.areas.forEach((a) => bullet(a.name, a.trade));
+    cvData.whatValue.areas.forEach((a) => bullet(a.name));
 
     heading(cvData.howCompetencies.title);
     text(cvData.howCompetencies.items.map((c) => c.name).join('  ·  '), 10, { gap: 1 });

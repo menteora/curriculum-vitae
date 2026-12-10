@@ -3,7 +3,6 @@ import { Sun, Moon } from 'lucide-react';
 import { useTheme } from '../hooks/useTheme';
 import { Theme } from '../context/ThemeContext';
 import cvData from '../cv-data';
-import Shape from './ui/Shape';
 
 const Header: React.FC = () => {
   const { theme, toggleTheme } = useTheme();
@@ -27,12 +26,7 @@ const Header: React.FC = () => {
       }`}
     >
       <div className="wrap flex h-14 items-center gap-4">
-        <a href="#top" className="flex min-h-[2.75rem] items-center gap-2.5 font-bold tracking-tight" aria-label="Torna all'inizio">
-          <span className="flex -space-x-1" aria-hidden="true">
-            <Shape trade="it" className="h-3.5 w-3.5" />
-            <Shape trade="method" className="h-3.5 w-3.5" />
-            <Shape trade="people" className="h-3.5 w-3.5" />
-          </span>
+        <a href="#top" className="flex min-h-[2.75rem] items-center font-bold tracking-tight" aria-label="Torna all'inizio">
           <span>{cvData.profile.name}</span>
         </a>
         <nav aria-label="Sezioni" className="ml-auto hidden lg:block">

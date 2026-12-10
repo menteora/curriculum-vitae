@@ -1,6 +1,5 @@
 import React from 'react';
-import cvData, { Trade } from '../cv-data';
-import Shape from './ui/Shape';
+import cvData from '../cv-data';
 
 const WhatValue: React.FC = () => {
   const { title, intro, areas } = cvData.whatValue;
@@ -13,8 +12,7 @@ const WhatValue: React.FC = () => {
         </div>
         <ul className="border-t-2 border-ink lg:col-span-7">
           {areas.map((area) => (
-            <li key={area.name} className="flex items-center gap-4 border-b border-rule/20 py-4 text-lg font-semibold sm:text-xl">
-              <Shape trade={area.trade as Trade} className="h-5 w-5" />
+            <li key={area.name} className="border-b border-rule/20 py-4 text-lg font-semibold sm:text-xl">
               {area.name}
             </li>
           ))}

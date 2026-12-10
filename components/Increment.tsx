@@ -1,6 +1,5 @@
 import React from 'react';
-import cvData, { Trade } from '../cv-data';
-import Shape, { tradeLabel } from './ui/Shape';
+import cvData from '../cv-data';
 
 const WhatResults: React.FC = () => {
   const { title, items } = cvData.whatResults;
@@ -10,8 +9,7 @@ const WhatResults: React.FC = () => {
         <h2 id="what-results-title" className="heading">{title}</h2>
         <ul className="mt-10 grid gap-x-12 sm:grid-cols-2">
           {items.map((item) => (
-            <li key={item.text} className="flex gap-4 border-t border-rule/20 py-6">
-              <Shape trade={item.trade as Trade} className="mt-1.5 h-5 w-5" title={tradeLabel[item.trade as Trade]} />
+            <li key={item.text} className="border-t border-rule/20 py-6">
               <p className="max-w-measure">{item.text}</p>
             </li>
           ))}

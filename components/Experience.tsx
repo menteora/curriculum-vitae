@@ -1,19 +1,10 @@
 import React from 'react';
-import cvData, { Trade } from '../cv-data';
-import Shape from './ui/Shape';
+import cvData from '../cv-data';
 
 // Ruoli con durata tra parentesi, es. "Scrum Master (7+ anni)".
 const splitRole = (role: string) => {
   const m = role.match(/^(.*?)\s*\(([^)]*anni[^)]*)\)\s*$/);
   return m ? { name: m[1], span: m[2] } : { name: role, span: '' };
-};
-
-const roleTrade = (name: string): Trade | null => {
-  const n = name.toLowerCase();
-  if (n.includes('sistemi') || n.includes('sviluppo') || n.includes('python')) return 'it';
-  if (n.includes('scrum') || n.includes('agil')) return 'method';
-  if (n.includes('happiness') || n.includes('d&i') || n.includes('comitato')) return 'people';
-  return null;
 };
 
 const Experience: React.FC = () => (
@@ -27,10 +18,8 @@ const Experience: React.FC = () => (
             <ul>
               {exp.roles.map((role) => {
                 const { name, span } = splitRole(role);
-                const trade = roleTrade(name);
                 return (
-                  <li key={role} className="flex items-start gap-3 border-b border-rule/20 py-4">
-                    {trade ? <Shape trade={trade} className="mt-1 h-4 w-4" /> : <span className="mt-1 h-4 w-4 shrink-0" />}
+                  <li key={role} className="flex items-baseline gap-3 border-b border-rule/20 py-4">
                     <span className="font-medium">{name}</span>
                     {span && <span className="num ml-auto shrink-0 pl-3 text-muted">{span}</span>}
                   </li>
