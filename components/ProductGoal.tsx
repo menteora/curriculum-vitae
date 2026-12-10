@@ -1,21 +1,22 @@
 import React from 'react';
-import { Heart, Compass } from 'lucide-react';
-import cvData from '../cv-data.ts';
+import cvData from '../cv-data';
 
+// La missione: un manifesto pieno in vermiglio.
 const WhyMission: React.FC = () => {
   const { title, statements } = cvData.whyMission;
   return (
-    <section id="why-mission">
-      <div className="bg-gradient-to-r from-primary-600 to-primary-800 dark:from-primary-700 dark:to-primary-900 rounded-xl shadow-lg p-8 text-white">
-        <h2 className="text-3xl font-bold flex items-center mb-4">
-          <Compass className="h-8 w-8 mr-3" />
+    <section id="why-mission" aria-labelledby="why-mission-title" className="relative overflow-hidden bg-vermilion text-on-field">
+      <svg viewBox="0 0 100 100" className="absolute -bottom-10 -left-16 hidden w-[22rem] lg:block" aria-hidden="true">
+        <polygon points="50,0 100,100 0,100" fill="#E8660A" />
+      </svg>
+      <div className="wrap section relative grid gap-8 lg:grid-cols-12">
+        <h2 id="why-mission-title" className="sr-only text-lg font-semibold lg:not-sr-only lg:col-span-3 lg:pt-3">
           {title}
         </h2>
-        <div className="space-y-4">
-          {statements.map((statement, index) => (
-             <p key={index} className="text-lg text-primary-100 italic flex items-start">
-              <Heart className="h-5 w-5 mr-3 mt-1 flex-shrink-0 text-primary-300" />
-              <span>{statement}</span>
+        <div className="space-y-6 lg:col-span-9">
+          {statements.map((s) => (
+            <p key={s} className="display text-[2rem] leading-[1.08] sm:text-5xl lg:text-[3.75rem]">
+              {s}
             </p>
           ))}
         </div>

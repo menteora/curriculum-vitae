@@ -1,0 +1,145 @@
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/archivo-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/archivo-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Archivo';
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/archivo-italic-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Palette: three trades, three inks. Values are RGB channels for Tailwind alpha support. */
+:root {
+  --paper: 243 244 242;
+  --sheet: 255 255 255;
+  --ink: 20 20 22;
+  --muted: 82 82 88;
+  --rule: 20 20 22;
+  --cobalt: 35 70 200;     /* sistemi informativi */
+  --ochre: 242 183 5;      /* metodo */
+  --vermilion: 207 52 30;  /* persone */
+  --on-field: 255 255 255;
+  color-scheme: light;
+}
+.dark {
+  --paper: 17 18 20;
+  --sheet: 26 27 30;
+  --ink: 240 239 233;
+  --muted: 172 172 178;
+  --rule: 240 239 233;
+  --cobalt: 74 105 232;
+  --ochre: 242 183 5;
+  --vermilion: 200 56 36;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 4.5rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    font-variant-ligatures: no-common-ligatures;
+    font-kerning: normal;
+  }
+  ::selection {
+    background: rgb(var(--ochre));
+    color: rgb(20 20 22);
+  }
+  :focus-visible {
+    outline: 3px solid rgb(var(--cobalt));
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  a { text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+  h1, h2, h3 { text-wrap: balance; }
+  p, li { text-wrap: pretty; }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-page px-5 sm:px-8 lg:px-12;
+  }
+  .section {
+    @apply py-14 sm:py-20 lg:py-24;
+  }
+  .display {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    word-spacing: 0.05em;
+    line-height: 1;
+  }
+  .heading {
+    @apply display text-[2.25rem] sm:text-5xl lg:text-6xl;
+  }
+  .lede {
+    @apply text-lg sm:text-xl leading-snug;
+  }
+  .num { font-variant-numeric: tabular-nums; }
+  .btn {
+    @apply inline-flex min-h-[3rem] items-center justify-center gap-2 rounded-full px-5 text-base font-semibold
+      transition-[background-color,color,box-shadow,transform] duration-200 ease-out active:scale-[0.98];
+  }
+  .btn-solid {
+    @apply btn bg-ink text-paper hover:bg-cobalt hover:text-white;
+  }
+  .btn-line {
+    @apply btn text-ink ring-2 ring-inset ring-ink hover:bg-ink hover:text-paper;
+  }
+  .link {
+    @apply inline-flex min-h-[2.75rem] items-center gap-2 font-medium underline decoration-ink/30 hover:decoration-ink;
+  }
+}
+
+/* Desktop hero: the figure hangs on its own white sheet, running to the right edge. */
+@media (min-width: 1024px) {
+  .hero-field { background: linear-gradient(90deg, transparent 0 57%, rgb(var(--sheet)) 57% 100%); }
+}
+
+/* The hero figure assembles once: three inks sliding into register. */
+@media (prefers-reduced-motion: no-preference) {
+  .assemble > * {
+    animation: assemble 1100ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .assemble > :nth-child(1) { --from: translate(-14px, 10px); animation-delay: 80ms; }
+  .assemble > :nth-child(2) { --from: translate(0, -18px); animation-delay: 200ms; }
+  .assemble > :nth-child(3) { --from: translate(16px, 8px); animation-delay: 320ms; }
+  .assemble > :nth-child(4) { --from: none; animation-delay: 760ms; animation-duration: 500ms; }
+  @keyframes assemble {
+    from { transform: var(--from); opacity: 0; }
+    to { transform: none; opacity: 1; }
+  }
+}
+
+@media print {
+  @page { margin: 14mm; }
+  html, body { background: #fff !important; color: #141416 !important; }
+  .no-print { display: none !important; }
+  .section { padding-top: 1.5rem; padding-bottom: 1.5rem; break-inside: avoid-page; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

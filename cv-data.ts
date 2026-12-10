@@ -1,4 +1,6 @@
 
+export type Trade = "it" | "method" | "people";
+
 const cvData = {
   "header": {
     "quote": ""
@@ -16,12 +18,18 @@ const cvData = {
       { "type": "company", "value": "Bancolini Symbol srl", "url": "https://www.bancolini.com", "icon": "Building" }
     ]
   },
+  "trades": [
+    { "key": "it", "name": "Sistemi Informativi", "role": "Responsabile", "years": "17+" },
+    { "key": "method", "name": "Scrum Master", "role": "Metodo Agile", "years": "7+" },
+    { "key": "people", "name": "Chief Happiness Officer", "role": "Persone e cultura", "years": "4+" }
+  ],
   "navigation": [
-    { "title": "Missione", "targetId": "why-mission", "icon": "Compass", "w_question": "PERCHÉ" },
-    { "title": "Valore Creato", "targetId": "what-value", "icon": "Briefcase", "w_question": "COSA" },
-    { "title": "Metodo", "targetId": "how-method", "icon": "PlayCircle", "w_question": "COME" },
-    { "title": "Target", "targetId": "who-i-help", "icon": "Users", "w_question": "CHI" },
-    { "title": "Ambiti", "targetId": "where-i-apply-it", "icon": "Pin", "w_question": "DOVE" }
+    { "title": "Esperienza", "targetId": "experience" },
+    { "title": "Risultati", "targetId": "what-results" },
+    { "title": "Metodo", "targetId": "how-method" },
+    { "title": "Formazione", "targetId": "certifications" },
+    { "title": "Referenze", "targetId": "testimonials" },
+    { "title": "Contatti", "targetId": "contact" }
   ],
   "whyMission": {
     "title": "La mia Missione",
@@ -33,23 +41,23 @@ const cvData = {
     "title": "Il Valore che Creo",
     "intro": "Trasformo problemi complessi in soluzioni semplici e applicabili. Automatizzo, organizzo, semplifico, facilito.",
     "areas": [
-      { "name": "Gestione IT", "icon": "Shield" },
-      { "name": "Ottimizzazione Processi (ISO 9001)", "icon": "TrendingUp" },
-      { "name": "Business & Dev Analyst", "icon": "Code" },
-      { "name": "Gestione Team (Scrum Master)", "icon": "Users" },
-      { "name": "Formazione e Facilitazione", "icon": "Handshake" },
-      { "name": "Cultura Agile e Benessere (CHO, ISO 30415, PdR 125)", "icon": "Smile" }
+      { "name": "Gestione IT", "trade": "it" },
+      { "name": "Ottimizzazione Processi (ISO 9001)", "trade": "method" },
+      { "name": "Business & Dev Analyst", "trade": "it" },
+      { "name": "Gestione Team (Scrum Master)", "trade": "method" },
+      { "name": "Formazione e Facilitazione", "trade": "people" },
+      { "name": "Cultura Agile e Benessere (CHO, ISO 30415, PdR 125)", "trade": "people" }
     ]
   },
   "whatResults": {
     "title": "Risultati Concreti",
     "items": [
-      "Modernizzato l'infrastruttura IT, garantendo affidabilità, sicurezza e scalabilità dei sistemi aziendali.",
-      "Semplificato e digitalizzato processi complessi, aumentando l'efficienza operativa e garantendo la conformità agli standard ISO 9001.",
-      "Progettato e implementato soluzioni software end-to-end che rispondono a reali esigenze di business, curando l'intero ciclo di vita dall'analisi al rilascio.",
-      "Guidato team cross-funzionali come Scrum Master, migliorando la prevedibilità, la collaborazione e la capacità di consegnare valore in modo incrementale.",
-      "Erogato formazione e facilitato workshop su metodologie Agili e comunicazione, aumentando le competenze e la consapevolezza dei team.",
-      "Promosso una cultura del lavoro positiva e inclusiva, applicando i principi della Scienza della Felicità (CHO) e gli standard di riferimento (ISO 30415, PdR 125)."
+      { "text": "Modernizzato l'infrastruttura IT, garantendo affidabilità, sicurezza e scalabilità dei sistemi aziendali.", "trade": "it" },
+      { "text": "Semplificato e digitalizzato processi complessi, aumentando l'efficienza operativa e garantendo la conformità agli standard ISO 9001.", "trade": "method" },
+      { "text": "Progettato e implementato soluzioni software end-to-end che rispondono a reali esigenze di business, curando l'intero ciclo di vita dall'analisi al rilascio.", "trade": "it" },
+      { "text": "Guidato team cross-funzionali come Scrum Master, migliorando la prevedibilità, la collaborazione e la capacità di consegnare valore in modo incrementale.", "trade": "method" },
+      { "text": "Erogato formazione e facilitato workshop su metodologie Agili e comunicazione, aumentando le competenze e la consapevolezza dei team.", "trade": "people" },
+      { "text": "Promosso una cultura del lavoro positiva e inclusiva, applicando i principi della Scienza della Felicità (CHO) e gli standard di riferimento (ISO 30415, PdR 125).", "trade": "people" }
     ]
   },
   "howMethod": {
@@ -59,7 +67,7 @@ const cvData = {
       {
         "title": "PIANIFICARE",
         "subtitle": "Definisco la visione e traccio la rotta.",
-        "icon": "PlayCircle", "color": "border-blue-500",
+        "icon": "PlayCircle", 
         "items": [
           "Definire la visione con obiettivi chiari (Product & Sprint Goal).",
           "Tradurre la strategia in un Backlog trasparente e ordinato.",
@@ -69,7 +77,7 @@ const cvData = {
       {
         "title": "CREARE VALORE",
         "subtitle": "Trasformo i piani in valore tangibile.",
-        "icon": "Zap", "color": "border-green-500",
+        "icon": "Zap", 
         "items": [
           "Lavorare in cicli brevi (Sprint) per rilasciare valore incrementale.",
           "Sincronizzarsi quotidianamente (Daily Scrum) per adattare il piano.",
@@ -79,7 +87,7 @@ const cvData = {
       {
         "title": "VERIFICARE",
         "subtitle": "Misuro i progressi e raccolgo feedback.",
-        "icon": "CheckCircle", "color": "border-yellow-500",
+        "icon": "CheckCircle", 
         "items": [
           "Ispezionare i risultati con gli stakeholder (Sprint Review).",
           "Garantire la trasparenza degli artefatti (Backlog, Incremento).",
@@ -89,7 +97,7 @@ const cvData = {
       {
         "title": "MIGLIORARE",
         "subtitle": "Miglioro il processo e il prodotto.",
-        "icon": "ArrowUpCircle", "color": "border-red-500",
+        "icon": "ArrowUpCircle", 
         "items": [
           "Riflettere e pianificare miglioramenti di processo (Retrospective).",
           "Adattare il Backlog in base ai feedback per massimizzare il valore.",
@@ -101,14 +109,14 @@ const cvData = {
   "howCompetencies": {
     "title": "Le mie Competenze Distintive",
     "items": [
-      { "name": "Pensiero Logico e Sistemico", "icon": "BrainCircuit" },
-      { "name": "Comunicazione Empatica", "icon": "Ear" },
-      { "name": "Facilitazione Naturale", "icon": "Handshake" },
-      { "name": "Creatività Pragmatica", "icon": "Lightbulb" },
-      { "name": "Affidabilità e Responsabilità", "icon": "ShieldCheck" },
-      { "name": "Metodologie Agili e Lean", "icon": "Wind" },
-      { "name": "Apprendimento Continuo", "icon": "Search" },
-      { "name": "Miglioramento Continuo", "icon": "TrendingUp" }
+      { "name": "Pensiero Logico e Sistemico", "trade": "it" },
+      { "name": "Comunicazione Empatica", "trade": "people" },
+      { "name": "Facilitazione Naturale", "trade": "people" },
+      { "name": "Creatività Pragmatica", "trade": "it" },
+      { "name": "Affidabilità e Responsabilità", "trade": "method" },
+      { "name": "Metodologie Agili e Lean", "trade": "method" },
+      { "name": "Apprendimento Continuo", "trade": "people" },
+      { "name": "Miglioramento Continuo", "trade": "method" }
     ]
   },
   "howPrinciples": {
@@ -178,7 +186,7 @@ const cvData = {
     { "name": "Android Enterprise Professional (GooglePartnerTraining)", "date": "2020" },
     { "name": "Le basi di Agile e Scrum", "date": "2018" },
     { "name": "Udacity - Google Developer Challenge Scholarship: Mobile Web", "date": "2017" },
-    { "name": "Perito Elettronica e Telecomunicazioni, Istituto Tecnico Ettore Majorana", "date": "set 1998 - giu 2003" }
+    { "name": "Perito Elettronica e Telecomunicazioni, Istituto Tecnico Ettore Majorana", "date": "set 1998 – giu 2003" }
   ],
   "experience": [
       {

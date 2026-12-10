@@ -1,4 +1,4 @@
-import React, { createContext, useState, useEffect, ReactNode } from 'react';
+import React, { createContext, useState, useEffect, useRef, ReactNode } from 'react';
 
 export enum Theme {
   LIGHT = 'light',
@@ -22,28 +22,19 @@ interface ThemeProviderProps {
 
 // FIX: Explicitly type ThemeProvider as a React.FC to resolve type inference issues.
 export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
-  const [theme, setTheme] = useState<Theme>(Theme.LIGHT);
+  // index.html applies the saved or system theme before first paint; start from it.
+  const [theme, setTheme] = useState<Theme>(() =>
+    document.documentElement.classList.contains('dark') ? Theme.DARK : Theme.LIGHT,
+  );
+  const userChose = useRef(false);
 
   useEffect(() => {
-    const storedTheme = window.localStorage.getItem('theme') as Theme;
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    if (storedTheme) {
-      setTheme(storedTheme);
-    } else if (prefersDark) {
-      setTheme(Theme.DARK);
-    }
-  }, []);
-
-  useEffect(() => {
-    if (theme === Theme.DARK) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
-    window.localStorage.setItem('theme', theme);
+    document.documentElement.classList.toggle('dark', theme === Theme.DARK);
+    if (userChose.current) window.localStorage.setItem('theme', theme);
   }, [theme]);
 
   const toggleTheme = () => {
+    userChose.current = true;
     setTheme((prevTheme) => (prevTheme === Theme.LIGHT ? Theme.DARK : Theme.LIGHT));
   };
 

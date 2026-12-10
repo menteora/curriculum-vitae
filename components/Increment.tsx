@@ -1,28 +1,22 @@
 import React from 'react';
-import { Rocket, Check } from 'lucide-react';
-import Card from './ui/Card';
-import cvData from '../cv-data';
+import cvData, { Trade } from '../cv-data';
+import Shape, { tradeLabel } from './ui/Shape';
 
 const WhatResults: React.FC = () => {
   const { title, items } = cvData.whatResults;
   return (
-    <section id="what-results">
-      <h2 className="text-3xl font-bold text-center mb-8 text-slate-900 dark:text-white flex items-center justify-center">
-        <Rocket className="h-8 w-8 mr-3 text-primary-500" />
-        {title}
-      </h2>
-      <Card>
-        <div className="p-8">
-            <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
-            {items.map((item) => (
-              <li key={item} className="flex items-start text-slate-700 dark:text-slate-200">
-                <Check className="h-6 w-6 mr-3 text-green-500 flex-shrink-0" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </Card>
+    <section id="what-results" aria-labelledby="what-results-title" className="section bg-sheet">
+      <div className="wrap">
+        <h2 id="what-results-title" className="heading">{title}</h2>
+        <ul className="mt-10 grid gap-x-12 sm:grid-cols-2">
+          {items.map((item) => (
+            <li key={item.text} className="flex gap-4 border-t border-rule/20 py-6">
+              <Shape trade={item.trade as Trade} className="mt-1.5 h-5 w-5" title={tradeLabel[item.trade as Trade]} />
+              <p className="max-w-measure">{item.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 };

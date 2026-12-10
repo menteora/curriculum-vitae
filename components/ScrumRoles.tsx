@@ -1,42 +1,25 @@
 import React from 'react';
-import { Briefcase, LucideProps, Shield, TrendingUp, Code, Users, Smile, Handshake } from 'lucide-react';
-import Card from './ui/Card';
-import cvData from '../cv-data';
-
-const iconComponents: { [key: string]: React.FC<LucideProps> } = {
-  Shield, TrendingUp, Code, Users, Smile, Handshake
-};
+import cvData, { Trade } from '../cv-data';
+import Shape from './ui/Shape';
 
 const WhatValue: React.FC = () => {
   const { title, intro, areas } = cvData.whatValue;
-
   return (
-    <section id="what-value">
-       <div className="text-center mb-10">
-        <h2 className="text-3xl font-bold text-slate-900 dark:text-white flex items-center justify-center">
-          <Briefcase className="h-8 w-8 mr-3 text-primary-500" />
-          {title}
-        </h2>
-        <p className="mt-2 text-lg text-slate-600 dark:text-slate-300 max-w-3xl mx-auto italic">
-          {intro}
-        </p>
-      </div>
-
-      <Card>
-        <div className="p-8">
-          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {areas.map((area) => {
-               const IconComponent = iconComponents[area.icon];
-               return (
-                <li key={area.name} className="flex items-center p-4 bg-slate-50 dark:bg-slate-800/50 rounded-lg">
-                  {IconComponent && <IconComponent className="h-6 w-6 mr-4 text-primary-500 flex-shrink-0" />}
-                  <span className="font-semibold text-slate-700 dark:text-slate-200">{area.name}</span>
-                </li>
-               )
-            })}
-          </ul>
+    <section id="what-value" aria-labelledby="what-value-title" className="section">
+      <div className="wrap grid gap-10 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <h2 id="what-value-title" className="heading">{title}</h2>
+          <p className="lede mt-5 text-muted">{intro}</p>
         </div>
-      </Card>
+        <ul className="border-t-2 border-ink lg:col-span-7">
+          {areas.map((area) => (
+            <li key={area.name} className="flex items-center gap-4 border-b border-rule/20 py-4 text-lg font-semibold sm:text-xl">
+              <Shape trade={area.trade as Trade} className="h-5 w-5" />
+              {area.name}
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 };

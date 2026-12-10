@@ -1,5 +1,4 @@
-
-import { useEffect, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { Routes, Route, useNavigate } from 'react-router-dom';
 import { ThemeProvider } from './context/ThemeContext';
 import Header from './components/Header';
@@ -15,26 +14,39 @@ import WhoIHelp from './components/Retrospective';
 import WhereIApplyIt from './components/ScrumValues';
 import Certifications from './components/Certifications';
 import Experience from './components/Experience';
+import Testimonials from './components/Testimonials';
 import Footer from './components/Footer';
-import { handleDownloadPdf, handleDownloadDocx } from './utils/downloader';
+
+// Exporters (jsPDF, docx) load only when a download is requested.
+const downloadPdf = () => import('./utils/downloader').then((m) => m.handleDownloadPdf());
+const downloadDocx = () => import('./utils/downloader').then((m) => m.handleDownloadDocx());
 
 const MainContent = () => (
   <>
+    <a href="#pdf-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-ink focus:px-4 focus:py-2 focus:text-paper">
+      Vai al contenuto
+    </a>
     <Header />
-    <main id="pdf-content" className="container mx-auto px-4 py-8">
-      <div className="space-y-16">
+    <main id="pdf-content">
+      {/* Each direct child is one PDF block (see utils/downloader.ts). */}
+      <div id="top">
         <Profile />
         <NavigationMenu />
         <WhyMission />
-        <WhatValue />
-        <WhatResults />
-        <HowMethod />
-        <HowPrinciples />
-        <HowCompetencies />
         <Experience />
+        <WhatResults />
+        <WhatValue />
+        <HowMethod />
+        <HowCompetencies />
+        <HowPrinciples />
         <Certifications />
-        <WhoIHelp />
-        <WhereIApplyIt />
+        <Testimonials />
+        <section aria-label="Per chi e dove" className="bg-cobalt text-on-field">
+          <div className="wrap section grid gap-12 md:grid-cols-2">
+            <WhoIHelp />
+            <WhereIApplyIt />
+          </div>
+        </section>
       </div>
     </main>
     <Footer />
@@ -43,34 +55,32 @@ const MainContent = () => (
 
 const Downloader = ({ downloadFn }: { downloadFn: () => Promise<void> }) => {
   const navigate = useNavigate();
-  const [isDownloading, setIsDownloading] = useState(false);
+  const started = useRef(false);
 
   useEffect(() => {
-    if (isDownloading) return;
+    if (started.current) return;
+    started.current = true;
+    downloadFn().finally(() => navigate('/', { replace: true }));
+  }, [downloadFn, navigate]);
 
-    const download = async () => {
-      setIsDownloading(true);
-      await downloadFn();
-      navigate('/');
-    };
-
-    download();
-  }, [downloadFn, navigate, isDownloading]);
-
-  // Render the main content so the page doesn't go blank during download prep
-  return <MainContent />;
+  return (
+    <>
+      <div role="status" className="no-print fixed inset-x-0 bottom-4 z-30 mx-auto w-fit rounded-full bg-ink px-5 py-3 text-sm font-semibold text-paper shadow-[0_8px_24px_rgb(0_0_0/0.25)]">
+        Preparo il documento…
+      </div>
+      <MainContent />
+    </>
+  );
 };
 
 function App() {
   return (
     <ThemeProvider>
-      <div className="min-h-screen text-slate-800 dark:text-slate-200 transition-colors duration-300">
-        <Routes>
-          <Route path="/" element={<MainContent />} />
-          <Route path="/pdf" element={<Downloader downloadFn={handleDownloadPdf} />} />
-          <Route path="/docx" element={<Downloader downloadFn={handleDownloadDocx} />} />
-        </Routes>
-      </div>
+      <Routes>
+        <Route path="/" element={<MainContent />} />
+        <Route path="/pdf" element={<Downloader downloadFn={downloadPdf} />} />
+        <Route path="/docx" element={<Downloader downloadFn={downloadDocx} />} />
+      </Routes>
     </ThemeProvider>
   );
 }
