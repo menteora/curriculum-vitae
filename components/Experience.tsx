@@ -10,7 +10,7 @@ const splitRole = (role: string) => {
 const Experience: React.FC = () => (
   <section id="experience" aria-labelledby="experience-title" className="section">
     <div className="wrap grid gap-8 lg:grid-cols-12 lg:gap-x-12">
-      <h2 id="experience-title" className="heading lg:col-span-5">Esperienza</h2>
+      <h2 id="experience-title" className="heading aside lg:col-span-5">Esperienza</h2>
       <div className="grid gap-12 lg:col-span-7">
         {cvData.experience.map((exp) => (
           <article key={exp.company}>
@@ -20,7 +20,7 @@ const Experience: React.FC = () => (
                 const { name, span } = splitRole(role);
                 return (
                   <li key={role} className="flex items-baseline gap-3 border-b border-rule/20 py-4">
-                    <span className="font-medium">{name}</span>
+                    <span>{name}</span>
                     {span && <span className="num ml-auto shrink-0 pl-3 text-muted">{span}</span>}
                   </li>
                 );

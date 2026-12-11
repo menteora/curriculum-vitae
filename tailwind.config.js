@@ -12,6 +12,11 @@ export default {
         rule: 'rgb(var(--rule) / <alpha-value>)',
         accent: 'rgb(var(--accent) / <alpha-value>)',
         'on-accent': 'rgb(var(--on-accent) / <alpha-value>)',
+        band: 'rgb(var(--band) / <alpha-value>)',
+        'on-band': 'rgb(var(--on-band) / <alpha-value>)',
+      },
+      fontSize: {
+        base: ['1.0625rem', { lineHeight: '1.6' }],
       },
       fontFamily: {
         sans: ['Archivo', 'ui-sans-serif', 'system-ui', 'sans-serif'],

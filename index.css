@@ -63,22 +63,26 @@
 /* Palette: carta calda, inchiostro, un solo accento petrolio. RGB channels for Tailwind alpha. */
 :root {
   --paper: 251 250 247;
-  --sheet: 243 241 236;
+  --sheet: 238 235 228;
   --ink: 28 27 25;
   --muted: 94 91 85;
   --rule: 28 27 25;
   --accent: 14 80 90;
   --on-accent: 255 255 255;
+  --band: 28 27 25;
+  --on-band: 251 250 247;
   color-scheme: light;
 }
 .dark {
   --paper: 21 21 20;
-  --sheet: 30 29 28;
+  --sheet: 35 34 32;
   --ink: 236 233 226;
   --muted: 168 163 155;
   --rule: 236 233 226;
   --accent: 120 196 200;
   --on-accent: 21 21 20;
+  --band: 8 8 7;
+  --on-band: 236 233 226;
   color-scheme: dark;
 }
 
@@ -127,8 +131,13 @@
   .heading {
     @apply display text-[1.875rem] sm:text-4xl lg:text-[2.625rem];
   }
+  /* Scala del testo: sm 14 (note), base 17 (testo), xl 20 (attacchi). Pesi 400 e 600. */
   .lede {
-    @apply text-lg sm:text-xl leading-snug;
+    @apply text-xl leading-snug;
+  }
+  /* Titolo di sezione nella colonna sinistra: resta in vista mentre scorre il contenuto. */
+  .aside {
+    @apply lg:sticky lg:top-20 lg:self-start;
   }
   .num { font-variant-numeric: tabular-nums; }
   .btn {
@@ -142,7 +151,7 @@
     @apply btn text-accent ring-1 ring-inset ring-accent hover:bg-accent hover:text-on-accent;
   }
   .link {
-    @apply inline-flex min-h-[2.75rem] items-center gap-2 font-medium text-accent underline decoration-accent/30 hover:decoration-accent;
+    @apply inline-flex min-h-[2.75rem] items-center gap-2 text-accent underline decoration-accent/30 hover:decoration-accent;
   }
 }
 

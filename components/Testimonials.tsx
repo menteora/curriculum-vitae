@@ -17,7 +17,7 @@ const Quote: React.FC<{ msg: (typeof cvData.testimonials)[number] }> = ({ msg })
   return (
     <figure className="flex flex-col border-t border-rule/25 pt-5">
       <span className="display block h-8 text-6xl leading-none text-accent" aria-hidden="true">“</span>
-      <blockquote id={id} className="whitespace-pre-line text-lg leading-relaxed">
+      <blockquote id={id} className="whitespace-pre-line leading-relaxed">
         {open || !long ? msg.text : excerpt(msg.text)}
       </blockquote>
       {long && (
@@ -32,7 +32,7 @@ const Quote: React.FC<{ msg: (typeof cvData.testimonials)[number] }> = ({ msg })
         </button>
       )}
       <figcaption className="mt-4 text-sm">
-        <span className="block text-base font-bold">{msg.name}</span>
+        <span className="block text-base font-semibold">{msg.name}</span>
         <span className="block text-muted">{msg.role}</span>
         <span className="block text-muted">{msg.relation} · <span className="num">{msg.date}</span></span>
         <a href={msg.url} target="_blank" rel="noopener noreferrer" className="link text-sm">
@@ -46,7 +46,7 @@ const Quote: React.FC<{ msg: (typeof cvData.testimonials)[number] }> = ({ msg })
 const Testimonials: React.FC = () => (
   <section id="testimonials" aria-labelledby="testimonials-title" className="section bg-sheet">
     <div className="wrap grid gap-8 lg:grid-cols-12 lg:gap-x-12">
-      <h2 id="testimonials-title" className="heading lg:col-span-5">Dicono di me</h2>
+      <h2 id="testimonials-title" className="heading aside lg:col-span-5">Dicono di me</h2>
       <div className="grid gap-x-12 gap-y-12 md:grid-cols-2 lg:col-span-7 lg:grid-cols-1">
         {cvData.testimonials.map((msg) => (
           <Quote key={msg.name} msg={msg} />

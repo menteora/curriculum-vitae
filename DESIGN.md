@@ -3,15 +3,19 @@ name: Luca D'Amico · CV
 description: Sobrio editoriale con voce — un CV da leggere in fretta e da credere.
 colors:
   paper: "#FBFAF7"
-  sheet: "#F3F1EC"
+  sheet: "#EEEBE4"
   ink: "#1C1B19"
   muted: "#5E5B55"
   accent: "#0E505A"
   paper-dark: "#151514"
-  sheet-dark: "#1E1D1C"
+  sheet-dark: "#232220"
   ink-dark: "#ECE9E2"
   muted-dark: "#A8A39B"
   accent-dark: "#78C4C8"
+  band: "#1C1B19"
+  on-band: "#FBFAF7"
+  band-dark: "#080807"
+  on-band-dark: "#ECE9E2"
 typography:
   name:
     fontFamily: "Source Serif 4, ui-serif, Georgia, serif"
@@ -77,13 +81,13 @@ components:
 Sobrio editoriale con voce: carta calda, inchiostro, un solo accento petrolio, titoli serif. La credibilità viene dall'ordine, il carattere dalla tipografia, non dalla decorazione. Il proprietario ha giudicato "anonima" la versione tutta sans su bianco puro con blu aziendale. Anti-riferimenti: fasce colorate a tutta pagina, figure geometriche e simboli decorativi (scartati dal proprietario come "pacchiani"), card ombreggiate, gradient.
 
 ## Colors
-Neutri dominanti; `accent` solo per pulsanti, link, lettere PDCA e virgolette delle referenze. Le sezioni alternano `paper` e `sheet`; la chiusura contatti è l'unica fascia scura (`ink`).
+Neutri dominanti; `accent` solo per pulsanti, link, lettere PDCA e virgolette delle referenze. Le sezioni alternano `paper` e `sheet` (scarto tenuto visibile, ~1.15:1). La chiusura contatti è l'unica fascia scura e usa i token `band`/`on-band`: in tema scuro resta più scura della pagina invece di invertirsi in chiaro.
 
 ## Typography
-Source Serif 4 (variabile, self-hosted) per nome, titoli e lettere PDCA a 560; la missione in corsivo serif. Archivo variabile per testo (400, 17px), interfaccia e dati. Mai oltre 4.25rem. Cifre tabellari per anni e date. Niente maiuscole spaziate né sopratitoli.
+Source Serif 4 (variabile, self-hosted) per nome, titoli e lettere PDCA a 560; la missione in corsivo serif. Archivo variabile per testo, interfaccia e dati, con una scala corta: 14px note e date, 17px testo (`text-base`), 20px attacchi (`.lede`, nomi azienda, titoli PDCA). Due soli pesi: 400 e 600. Mai oltre 4.25rem. Cifre tabellari per anni e date. Niente maiuscole spaziate né sopratitoli.
 
 ## Layout
-Mobile-first, una colonna; da 1024px griglia a 12 colonne (titolo a sinistra, contenuto a destra dove serve). Prima schermata mobile: foto, nome, ruolo, due pulsanti, mestieri con anni. Elenchi come righe separate da filetti sottili (`rule` al 15–25%).
+Mobile-first, una colonna; da 1024px griglia a 12 colonne (titolo a sinistra, contenuto a destra dove serve). Su desktop il titolo nella colonna sinistra resta in vista (`.aside`, sticky) mentre scorre il contenuto. Prima schermata mobile: foto, nome, ruolo, due pulsanti, mestieri con anni. Elenchi come righe separate da filetti sottili (`rule` al 15–25%).
 
 ## Elevation & Depth
 Piatto: nessuna ombra sui contenuti.

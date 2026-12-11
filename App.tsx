@@ -1,5 +1,4 @@
-import { useEffect, useRef } from 'react';
-import { Routes, Route, useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
 import { ThemeProvider } from './context/ThemeContext';
 import Header from './components/Header';
 import Profile from './components/Profile';
@@ -17,9 +16,13 @@ import Experience from './components/Experience';
 import Testimonials from './components/Testimonials';
 import Footer from './components/Footer';
 
-// Exporters (jsPDF, docx) load only when a download is requested.
-const downloadPdf = () => import('./utils/downloader').then((m) => m.handleDownloadPdf());
-const downloadDocx = () => import('./utils/downloader').then((m) => m.handleDownloadDocx());
+// Exporters (jsPDF, docx) load only when a download is requested, via #/pdf or #/docx.
+// Every other hash is a plain in-page anchor (#experience, #top...), so section links can be shared.
+const exporters: Record<string, () => Promise<void>> = {
+  '#/pdf': () => import('./utils/downloader').then((m) => m.handleDownloadPdf()),
+  '#/docx': () => import('./utils/downloader').then((m) => m.handleDownloadDocx()),
+};
+let exporting = false;
 
 const MainContent = () => (
   <>
@@ -27,8 +30,7 @@ const MainContent = () => (
       Vai al contenuto
     </a>
     <Header />
-    <main id="pdf-content">
-      {/* Each direct child is one PDF block (see utils/downloader.ts). */}
+    <main id="pdf-content" tabIndex={-1} className="outline-none">
       <div id="top">
         <Profile />
         <NavigationMenu />
@@ -53,34 +55,43 @@ const MainContent = () => (
   </>
 );
 
-const Downloader = ({ downloadFn }: { downloadFn: () => Promise<void> }) => {
-  const navigate = useNavigate();
-  const started = useRef(false);
+function App() {
+  const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    if (started.current) return;
-    started.current = true;
-    downloadFn().finally(() => navigate('/', { replace: true }));
-  }, [downloadFn, navigate]);
+    const onHash = () => {
+      const run = exporters[window.location.hash];
+      if (!run || exporting) return;
+      exporting = true;
+      setBusy(true);
+      run().finally(() => {
+        // Drop the export hash so the same link works again.
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+        exporting = false;
+        setBusy(false);
+      });
+    };
+    onHash();
+    // Shared links such as /#testimonials: the section exists only after render, and
+    // its position settles only once the web fonts are in.
+    const target = window.location.hash.slice(1);
+    if (target && !exporters[window.location.hash]) {
+      document.fonts.ready.then(() =>
+        document.getElementById(decodeURIComponent(target))?.scrollIntoView({ behavior: 'instant' as ScrollBehavior }),
+      );
+    }
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
 
-  return (
-    <>
-      <div role="status" className="no-print fixed inset-x-0 bottom-4 z-30 mx-auto w-fit rounded-full bg-ink px-5 py-3 text-sm font-semibold text-paper shadow-[0_8px_24px_rgb(0_0_0/0.25)]">
-        Preparo il documento…
-      </div>
-      <MainContent />
-    </>
-  );
-};
-
-function App() {
   return (
     <ThemeProvider>
-      <Routes>
-        <Route path="/" element={<MainContent />} />
-        <Route path="/pdf" element={<Downloader downloadFn={downloadPdf} />} />
-        <Route path="/docx" element={<Downloader downloadFn={downloadDocx} />} />
-      </Routes>
+      {busy && (
+        <div role="status" className="no-print fixed inset-x-0 bottom-4 z-30 mx-auto w-fit rounded-full bg-ink px-5 py-3 text-sm font-semibold text-paper shadow-[0_8px_24px_rgb(0_0_0/0.25)]">
+          Preparo il documento…
+        </div>
+      )}
+      <MainContent />
     </ThemeProvider>
   );
 }

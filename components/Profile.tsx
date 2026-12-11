@@ -21,7 +21,7 @@ const Profile: React.FC = () => {
               height={200}
               className="h-16 w-16 rounded-full object-cover sm:h-20 sm:w-20"
             />
-            <p className="flex items-center gap-1.5 text-sm text-muted sm:text-base">
+            <p className="flex items-center gap-1.5 text-sm text-muted">
               <MapPin className="h-4 w-4" aria-hidden="true" />
               {location}
             </p>
@@ -72,7 +72,7 @@ const Profile: React.FC = () => {
             <li key={t.key} className="flex items-baseline gap-3 border-b border-rule/20 py-3.5">
               <span className="font-semibold">{t.name}</span>
               <span className="ml-auto text-right text-sm text-muted">
-                <span className="num text-base font-bold text-ink">{t.years}</span> anni
+                <span className="num text-base font-semibold text-ink">{t.years}</span> anni
               </span>
             </li>
           ))}

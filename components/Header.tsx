@@ -26,7 +26,7 @@ const Header: React.FC = () => {
       }`}
     >
       <div className="wrap flex h-14 items-center gap-4">
-        <a href="#top" className="flex min-h-[2.75rem] items-center font-bold tracking-tight" aria-label="Torna all'inizio">
+        <a href="#top" className="flex min-h-[2.75rem] items-center font-semibold tracking-tight" aria-label="Torna all'inizio">
           <span>{cvData.profile.name}</span>
         </a>
         <nav aria-label="Sezioni" className="ml-auto hidden lg:block">
@@ -35,11 +35,7 @@ const Header: React.FC = () => {
               <li key={item.targetId}>
                 <a
                   href={`#${item.targetId}`}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    document.getElementById(item.targetId)?.scrollIntoView();
-                  }}
-                  className="rounded-md px-3 py-2 text-sm font-medium text-muted transition-colors hover:text-ink"
+                  className="rounded-md px-3 py-2 text-sm text-muted transition-colors hover:text-ink"
                 >
                   {item.title}
                 </a>

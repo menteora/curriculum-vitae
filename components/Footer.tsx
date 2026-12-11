@@ -8,26 +8,26 @@ const Footer: React.FC = () => {
   const linkedin = contacts.find((c) => c.type === 'linkedin');
   return (
     <footer>
-      <section id="contact" aria-labelledby="contact-title" className="bg-ink text-paper">
+      <section id="contact" aria-labelledby="contact-title" className="bg-band text-on-band dark:border-t dark:border-rule/15">
         <div className="wrap section">
           <h2 id="contact-title" className="display text-[2.25rem] sm:text-5xl">Parliamone.</h2>
           {email && (
-            <a href={email.url} className="mt-6 inline-block break-all text-lg font-medium underline decoration-paper/40 underline-offset-[0.2em] hover:decoration-paper sm:text-2xl">
+            <a href={email.url} className="mt-6 inline-block break-all text-xl underline decoration-on-band/40 underline-offset-[0.2em] hover:decoration-on-band">
               {email.value}
             </a>
           )}
           <div className="no-print mt-8 grid max-w-md grid-cols-2 gap-3">
             {email && (
-              <a href={email.url} className="btn bg-paper text-ink hover:bg-sheet">
+              <a href={email.url} className="btn bg-on-band text-band hover:bg-on-band/85">
                 <Mail className="h-5 w-5" aria-hidden="true" /> Scrivimi
               </a>
             )}
-            <a href="#/pdf" className="btn bg-paper text-ink hover:bg-sheet">
+            <a href="#/pdf" className="btn bg-on-band text-band hover:bg-on-band/85">
               <Download className="h-5 w-5" aria-hidden="true" /> CV in PDF
             </a>
           </div>
           {linkedin && (
-            <a href={linkedin.url} target="_blank" rel="noopener noreferrer" className="no-print link mt-3 text-paper decoration-paper/40 hover:decoration-paper">
+            <a href={linkedin.url} target="_blank" rel="noopener noreferrer" className="no-print link mt-3 text-on-band decoration-on-band/40 hover:decoration-on-band">
               <Linkedin className="h-4 w-4" aria-hidden="true" /> LinkedIn
             </a>
           )}

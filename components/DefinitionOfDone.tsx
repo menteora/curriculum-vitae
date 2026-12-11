@@ -6,7 +6,7 @@ const HowPrinciples: React.FC = () => {
   return (
     <section id="how-principles" aria-labelledby="how-principles-title" className="section bg-sheet">
       <div className="wrap grid gap-8 lg:grid-cols-12 lg:gap-x-12">
-        <div className="lg:col-span-5">
+        <div className="aside lg:col-span-5">
           <h2 id="how-principles-title" className="heading">
             {definitionOfValue.title.charAt(0).toUpperCase() + definitionOfValue.title.slice(1)}
           </h2>
@@ -15,7 +15,7 @@ const HowPrinciples: React.FC = () => {
           <p className="lede font-semibold">{definitionOfValue.subtitle}</p>
           <ul className="mt-6 border-t border-rule/25">
             {definitionOfValue.items.map((item) => (
-              <li key={item} className="border-b border-rule/20 py-4 text-lg sm:text-xl">
+              <li key={item} className="border-b border-rule/20 py-4">
                 {item}
               </li>
             ))}

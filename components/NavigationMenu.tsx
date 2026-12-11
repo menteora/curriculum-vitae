@@ -9,11 +9,7 @@ const NavigationMenu: React.FC = () => (
         <li key={item.targetId} className="shrink-0">
           <a
             href={`#${item.targetId}`}
-            onClick={(e) => {
-              e.preventDefault();
-              document.getElementById(item.targetId)?.scrollIntoView();
-            }}
-            className="inline-flex min-h-[2.75rem] items-center rounded-lg px-4 text-sm font-medium ring-1 ring-inset ring-rule/20 transition-colors hover:bg-sheet"
+            className="inline-flex min-h-[2.75rem] items-center rounded-lg px-4 text-sm ring-1 ring-inset ring-rule/20 transition-colors hover:bg-sheet"
           >
             {item.title}
           </a>
