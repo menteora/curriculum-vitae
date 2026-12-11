@@ -1,7 +1,7 @@
 import React from 'react';
 import cvData from '../cv-data';
 
-// La missione: la voce in prima persona, in corsivo serif.
+// La missione: un paragrafo d'attacco. Il corsivo serif è riservato alle referenze.
 const WhyMission: React.FC = () => {
   const { title, statements } = cvData.whyMission;
   return (
@@ -10,9 +10,9 @@ const WhyMission: React.FC = () => {
         <h2 id="why-mission-title" className="heading aside lg:col-span-5">
           {title}
         </h2>
-        <div className="space-y-6 lg:col-span-7">
+        <div className="space-y-4 lg:col-span-7">
           {statements.map((s) => (
-            <p key={s} className="max-w-[28ch] font-serif text-[1.75rem] italic leading-[1.3] sm:text-4xl sm:leading-[1.3] lg:text-[2.5rem]">
+            <p key={s} className="lede max-w-measure">
               {s}
             </p>
           ))}

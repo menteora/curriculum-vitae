@@ -39,7 +39,7 @@ const Profile: React.FC = () => {
                 Scrivimi
               </a>
             )}
-            <a href="#/pdf" className="btn-solid">
+            <a href="#/pdf" className="btn-line">
               <Download className="h-5 w-5" aria-hidden="true" />
               CV in PDF
             </a>

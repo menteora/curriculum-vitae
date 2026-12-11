@@ -140,6 +140,7 @@ const cvData = {
   "testimonials": [
     {
       "name": "Gabriele T.",
+      "highlight": "Sono un piacere le sessioni di brainstorming con lui, ad esplorare soluzioni interessanti e non banali",
       "role": "Full Stack Dev • DevOps",
       "date": "18/11/2025",
       "relation": "Gabriele ha lavorato con Luca nello stesso team",
@@ -148,6 +149,7 @@ const cvData = {
     },
     {
       "name": "Elena G.",
+      "highlight": "Le doti che ho apprezzato maggiormente sono la proattività e la capacità di uscire dalla propria comfort zone",
       "role": "ESG Senior Specialist",
       "date": "18/11/2025",
       "relation": "Elena ha lavorato con Luca, ma presso aziende diverse",
@@ -156,6 +158,7 @@ const cvData = {
     },
     {
       "name": "Mirko M.",
+      "highlight": "Lavorare in team con lui è un piacere sia per le sue doti tecniche e gestionali, sia per la sua capacità di tenere unite le persone",
       "role": "Senior Sales Engineer at SOTI",
       "date": "24/11/2025",
       "relation": "Mirko ha lavorato con Luca nello stesso team",
@@ -164,6 +167,7 @@ const cvData = {
     },
     {
       "name": "Maurizio M.",
+      "highlight": "Se dovessi affidare un lavoro importante a qualcuno nel suo campo lui è il primo a cui lo chiederei",
       "role": "Tecnico Sistemista",
       "date": "20/11/2025",
       "relation": "Maurizio e Luca hanno collaborato insieme",

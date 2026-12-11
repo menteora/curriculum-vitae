@@ -22,7 +22,7 @@ const Footer: React.FC = () => {
                 <Mail className="h-5 w-5" aria-hidden="true" /> Scrivimi
               </a>
             )}
-            <a href="#/pdf" className="btn bg-on-band text-band hover:bg-on-band/85">
+            <a href="#/pdf" className="btn text-on-band ring-1 ring-inset ring-on-band/60 hover:bg-on-band/10">
               <Download className="h-5 w-5" aria-hidden="true" /> CV in PDF
             </a>
           </div>

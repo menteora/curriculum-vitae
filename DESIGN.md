@@ -31,13 +31,13 @@ typography:
     letterSpacing: "-0.012em"
   statement:
     fontFamily: "Source Serif 4, ui-serif, Georgia, serif"
-    fontSize: "2.5rem"
+    fontSize: "1.75rem"
     fontWeight: 400
     fontStyle: italic
     lineHeight: 1.3
   statement-mobile:
     fontFamily: "Source Serif 4, ui-serif, Georgia, serif"
-    fontSize: "1.75rem"
+    fontSize: "1.5rem"
     fontWeight: 400
     fontStyle: italic
     lineHeight: 1.3
@@ -84,7 +84,7 @@ Sobrio editoriale con voce: carta calda, inchiostro, un solo accento petrolio, t
 Neutri dominanti; `accent` solo per pulsanti, link, lettere PDCA e virgolette delle referenze. Le sezioni alternano `paper` e `sheet` (scarto tenuto visibile, ~1.15:1). La chiusura contatti è l'unica fascia scura e usa i token `band`/`on-band`: in tema scuro resta più scura della pagina invece di invertirsi in chiaro.
 
 ## Typography
-Source Serif 4 (variabile, self-hosted) per nome, titoli e lettere PDCA a 560; la missione in corsivo serif. Archivo variabile per testo, interfaccia e dati, con una scala corta: 14px note e date, 17px testo (`text-base`), 20px attacchi (`.lede`, nomi azienda, titoli PDCA). Due soli pesi: 400 e 600. Mai oltre 4.25rem. Cifre tabellari per anni e date. Niente maiuscole spaziate né sopratitoli.
+Source Serif 4 (variabile, self-hosted) per nome, titoli e lettere PDCA a 560. Il corsivo serif (`statement`, 1.5–1.75rem) è riservato a una frase per referenza, citata alla lettera: la voce più espressiva sta sulle prove, non sulle affermazioni. La missione è un paragrafo `.lede`. Archivo variabile per testo, interfaccia e dati, con una scala corta: 14px note e date, 17px testo (`text-base`), 20px attacchi (`.lede`, nomi azienda, titoli PDCA). Due soli pesi: 400 e 600. Mai oltre 4.25rem. Cifre tabellari per anni e date. Niente maiuscole spaziate né sopratitoli.
 
 ## Layout
 Mobile-first, una colonna; da 1024px griglia a 12 colonne (titolo a sinistra, contenuto a destra dove serve). Su desktop il titolo nella colonna sinistra resta in vista (`.aside`, sticky) mentre scorre il contenuto. Prima schermata mobile: foto, nome, ruolo, due pulsanti, mestieri con anni. Elenchi come righe separate da filetti sottili (`rule` al 15–25%).
@@ -93,9 +93,9 @@ Mobile-first, una colonna; da 1024px griglia a 12 colonne (titolo a sinistra, co
 Piatto: nessuna ombra sui contenuti.
 
 ## Components
-- Pulsanti primari "Scrivimi" e "CV in PDF": stesso trattamento, pieni `accent`, raggio 8px, 48px.
+- Pulsanti: un solo primario. "Scrivimi" pieno `accent` (l'obiettivo è il contatto); "CV in PDF" secondario bordato (`btn-line`). Raggio 8px, 48px. Nella fascia contatti stessa logica con `on-band`.
 - Link: colore `accent`, sottolineati, area di tocco ≥44px.
-- Referenze: estratto con "Leggi tutto" (`aria-expanded`).
+- Referenze: frase scelta in corsivo serif con virgolette `accent`, firma, poi "Leggi la referenza completa" (`aria-expanded`, testo intero in `muted`) e "Vedi su LinkedIn".
 
 ## Do's and Don'ts
 - Fai: una sola tinta d'accento (petrolio); contenuti dai dati di `cv-data.ts`.
